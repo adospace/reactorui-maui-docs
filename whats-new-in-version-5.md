@@ -62,16 +62,16 @@ class TodoList : HookComponent
 }
 ```
 
-Without keys, children are still matched by position, as in the previous versions.
+Without keys, children are still matched by position, as in the previous versions. See [Lists and keys](components/lists-and-keys.md).
 
 ## .NET MAUI 11 features
 
-* `LongPressGestureRecognizer`
-* Badges on Shell items and toolbar items: `BadgeText`, `BadgeColor` and `BadgeTextColor`
-* `Window.StatusBarTheme`
+* `LongPressGestureRecognizer`: see [Gestures](components/gestures.md#long-press)
+* Badges on Shell items and toolbar items: `BadgeText`, `BadgeColor` and `BadgeTextColor`. See [Shell](components/controls/shell.md#badges)
+* `Window.StatusBarTheme`: see [Window](components/window.md#status-bar-theme)
 * `BoxView.Fill`, to paint a box with a brush
 * `SwipeItem` icon and text colors
-* Pin clustering, map styling and the new click events in `Reactor.Maui.Maps`
+* Pin clustering, map styling and the new click events in `Reactor.Maui.Maps`: see [Map](components/controls/map.md)
 
 ## Trimming and Native AOT
 

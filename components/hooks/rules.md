@@ -81,7 +81,7 @@ partial class CheckList : HookComponent
 }
 ```
 
-**Fix:** create a component for the single item, so that each one has its own state. Add a key so that the state follows the item when the list changes:
+**Fix:** create a component for the single item, so that each one has its own state. Add a [key](../lists-and-keys.md) so that the state follows the item when the list changes:
 
 ```csharp
 partial class CheckListItem : HookComponent

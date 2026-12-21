@@ -377,6 +377,43 @@ For example, to set the `TabBarIsVisible` for a `ShellContent` use a code like t
 `Set(MauiControls.Shell.TabBarIsVisibleProperty, true)`
 {% endhint %}
 
+## Badges
+
+{% hint style="info" %}
+Badges require **MauiReactor 5**, currently in beta.
+{% endhint %}
+
+Shell items can show a badge, for example with the number of unread messages:
+
+```csharp
+class InboxShellState
+{
+    public int Unread { get; set; } = 3;
+}
+
+class InboxShell : Component<InboxShellState>
+{
+    public override VisualNode Render()
+        => Shell(
+            TabBar(
+                ShellContent("Home")
+                    .RenderContent(() => ContentPage("Home")),
+
+                ShellContent("Inbox")
+                    .BadgeText(State.Unread > 0 ? State.Unread.ToString() : "")
+                    .BadgeColor(Colors.Red)
+                    .BadgeTextColor(Colors.White)
+                    .RenderContent(() => ContentPage("Inbox",
+                        Button("Mark all as read", () => SetState(s => s.Unread = 0))
+                            .Center()
+                    ))
+            )
+        );
+}
+```
+
+The same methods are available on `ToolbarItem`.
+
 ## Navigation
 
 > .NET Multi-platform App UI (.NET MAUI) Shell includes a URI-based navigation experience that uses routes to navigate to any page in the app, without having to follow a set navigation hierarchy. In addition, it also provides the ability to navigate backwards without having to visit all of the pages on the navigation stack.
