@@ -86,7 +86,7 @@ public class MainPageComponent : Component<MainPageComponentState>
                 new StackLayout()
                 {
                     new Label($"Value: {State.Value}")
-                        .FontSize(NamedSize.Large),
+                        .FontSize(18),
                     new Button("Move To Page")
                         .OnClicked(OpenChildPage)
                 }
@@ -135,7 +135,7 @@ public class ChildPageComponent : Component<ChildPageComponentState, ChildPageCo
         {
             new StackLayout()
             {
-                new Entry(State.Value.ToString())
+                new Entry().Text(State.Value.ToString())
                     .OnAfterTextChanged(_=>SetState(s => s.Value = int.Parse(_)))
                     .Keyboard(Keyboard.Numeric),
                 new Button("Back")
