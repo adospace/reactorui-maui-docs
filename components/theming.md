@@ -15,21 +15,9 @@ For example, the following XAML styles the Label with a custom text color and fo
 </Style>
 ```
 
-MauiReactor supports XAML styling as well, you just need to reference your XAML files when setting up the MauiReactor application as shown below:
+MauiReactor supports XAML styling as well: see [Using XAML Resources](../deep-dives/using-xaml-resources.md).
 
-{% hint style="warning" %}
-Since version 3, MauiReactor has had a different way of handling XAML resources, which can be seen [here](../whats-new-in-version-3.md).
-{% endhint %}
-
-```csharp
-builder
-    .UseMauiReactorApp<HomePage>(app =>
-    {
-        app.AddResource("Resources/Styles/DefaultTheme.xaml");
-    })
-```
-
-Starting from version 2.0.34, MauiReactor also allows control styling using C#.
+MauiReactor also allows control styling using C#.
 
 To create your theme, you have to define a class deriving from the MauiReactor Theme class and override the OnApply method.&#x20;
 

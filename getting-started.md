@@ -4,6 +4,10 @@ description: Describes how to setup a MauiReactor project
 
 # Getting Started
 
+{% hint style="info" %}
+This page describes **MauiReactor 4**, the current stable version, which targets .NET 10. To try the beta of version 5, which targets .NET 11, see [Using MauiReactor 5 (beta)](#using-mauireactor-5-beta).
+{% endhint %}
+
 ## Creating a new MauiReactor project from CLI
 
 MauiReactor provides a convenient dotnet project template you can install to easily create a new dotnet maui project with MauiReactor bindings:
@@ -66,7 +70,7 @@ Finally, add the call to `UseMauiReactorHotReload()` call in `program.cs` :
 builder
     .UseMauiReactorApp&#x3C;HomePage>()
 <strong>#if DEBUG
-</strong><strong>    .UseMauiReactorHotReload();
+</strong><strong>    .UseMauiReactorHotReload()
 </strong><strong>#endif
 </strong>    ...;
 
@@ -241,6 +245,31 @@ public static MauiApp CreateMauiApp()
     return builder.Build();
 }
 ```
+
+## Using MauiReactor 5 (beta)
+
+MauiReactor 5 requires the .NET 11 SDK. The steps are the same as above, with these differences.
+
+Specify the version when you install the template:
+
+```
+dotnet new install Reactor.Maui.TemplatePack::5.0.0-beta.3
+```
+
+Install, or update, the prerelease version of the hot-reload console. Its version should match the version of the `Reactor.Maui` package used by your app:
+
+```
+dotnet tool update -g Reactor.Maui.HotReloadConsole --prerelease
+```
+
+Use the `net11.0-*` target frameworks. For example, to run the app and start the hot-reload console:
+
+```
+dotnet build -t:Run -f net11.0-android
+dotnet-maui-reactor -f net11.0-android
+```
+
+To upgrade an existing app, follow [Upgrading from version 4](whats-new-in-version-5.md#upgrading-from-version-4).
 
 ## Best practices
 

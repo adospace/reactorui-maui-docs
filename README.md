@@ -7,9 +7,9 @@ description: Describes what MauiReactor is and why you should be interested
 MauiReactor is a .NET library that implements a **component-based UI framework** on top of the .NET MAUI.
 
 {% hint style="info" %}
-MauiReactor version 2 features a new way to write components.  Some code on this documentation site uses the classic format.\
-The writing component using the old way is perfectly valid and working, and will be maintained/supported also in the coming versions.\
-Choosing between the two formats is up to you and your preferences.
+The current stable version is **MauiReactor 4**, for .NET 10. **MauiReactor 5**, for .NET 11, is in beta and introduces [hooks](components/hooks/README.md): see [What's new in Version 5](whats-new-in-version-5.md).\
+\
+Some code on this site creates controls with the `new` keyword (`new Label("Hi")`) and some without it (`Label("Hi")`). Both ways are valid and supported.
 {% endhint %}
 
 If you already have some experience in React Native, Flutter, or Swift you may find some similarities. MauiReactor borrows some implementation designs from them while maintaining the normal MAUI application development you're used to.

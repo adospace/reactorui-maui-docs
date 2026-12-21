@@ -13,17 +13,10 @@ The root component is the first created by the application in the `Program.cs` f
     {
         var builder = MauiApp.CreateBuilder();
         builder
-            .UseMauiReactorApp<MainPage>(app =>
-            {
-                app.AddResource("Resources/Styles/Colors.xaml");
-                app.AddResource("Resources/Styles/Styles.xaml");
-
-                app.SetWindowsSpecificAssectDirectory("Assets");
-            })
+            .UseMauiReactorApp<MainPage>()
 #if DEBUG
-            .EnableMauiReactorHotReload()
+            .UseMauiReactorHotReload()
 #endif
-
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

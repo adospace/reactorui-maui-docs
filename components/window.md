@@ -80,6 +80,26 @@ class MainPage : Component
 }
 ```
 
+## Status bar theme
+
+{% hint style="info" %}
+`StatusBarTheme` requires **MauiReactor 5**, currently in beta.
+{% endhint %}
+
+Set the `StatusBarTheme` property of the window to choose the theme of the device status bar:
+
+```csharp
+class StatusBarPage : Component
+{
+    public override VisualNode Render()
+        => Window(
+            ContentPage("Home")
+                .BackgroundColor(Colors.DarkBlue)
+        )
+        .StatusBarTheme(StatusBarTheme.Dark);
+}
+```
+
 ## Window Titlebar
 
 > The .NET Multi-platform App UI (.NET MAUI) [TitleBar](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.titlebar) is a view that enables you to add a custom title bar to a [Window](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.window) to match the personality of your app.
@@ -103,7 +123,7 @@ Window(
     TitleBar()
         .Title("Random Generator")
         .TrailingContent(
-            Button("Settings", async () => await _shellRef!.DisplayAlert("Test App", "Open Settings page!", "OK"))
+            Button("Settings", async () => await _shellRef!.DisplayAlertAsync("Test App", "Open Settings page!", "OK"))
                 .BackgroundColor(Colors.Transparent)
                 .BorderWidth(0)
                 .VerticalOptions(LayoutOptions.Center)

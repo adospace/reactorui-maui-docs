@@ -213,7 +213,7 @@ public override VisualNode Render()
             .RenderContent(()=> new CommentsPage()),
 
         new MenuItem("Click me!")
-            .OnClicked(async ()=> await ContainerPage.DisplayAlert("MauiReactor", "Clicked!", "OK"))
+            .OnClicked(async ()=> await ContainerPage.DisplayAlertAsync("MauiReactor", "Clicked!", "OK"))
     };
 ```
 
@@ -227,7 +227,7 @@ public override VisualNode Render()
     {
         new MenuItem("Click me!")
             .IconImageSource("gear.png")
-            .OnClicked(async ()=> await ContainerPage.DisplayAlert("MauiReactor", "Clicked!", "OK"))
+            .OnClicked(async ()=> await ContainerPage.DisplayAlertAsync("MauiReactor", "Clicked!", "OK"))
     }
     .MenuItemTemplate(menuItem =>
         new Grid("65", "Auto, *")
@@ -376,6 +376,43 @@ For example, to set the `TabBarIsVisible` for a `ShellContent` use a code like t
 
 `Set(MauiControls.Shell.TabBarIsVisibleProperty, true)`
 {% endhint %}
+
+## Badges
+
+{% hint style="info" %}
+Badges require **MauiReactor 5**, currently in beta.
+{% endhint %}
+
+Shell items can show a badge, for example with the number of unread messages:
+
+```csharp
+class InboxShellState
+{
+    public int Unread { get; set; } = 3;
+}
+
+class InboxShell : Component<InboxShellState>
+{
+    public override VisualNode Render()
+        => Shell(
+            TabBar(
+                ShellContent("Home")
+                    .RenderContent(() => ContentPage("Home")),
+
+                ShellContent("Inbox")
+                    .BadgeText(State.Unread > 0 ? State.Unread.ToString() : "")
+                    .BadgeColor(Colors.Red)
+                    .BadgeTextColor(Colors.White)
+                    .RenderContent(() => ContentPage("Inbox",
+                        Button("Mark all as read", () => SetState(s => s.Unread = 0))
+                            .Center()
+                    ))
+            )
+        );
+}
+```
+
+The same methods are available on `ToolbarItem`.
 
 ## Navigation
 

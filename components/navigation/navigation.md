@@ -86,7 +86,7 @@ public class MainPageComponent : Component<MainPageComponentState>
                 new StackLayout()
                 {
                     new Label($"Value: {State.Value}")
-                        .FontSize(NamedSize.Large),
+                        .FontSize(18),
                     new Button("Move To Page")
                         .OnClicked(OpenChildPage)
                 }
@@ -135,7 +135,7 @@ public class ChildPageComponent : Component<ChildPageComponentState, ChildPageCo
         {
             new StackLayout()
             {
-                new Entry(State.Value.ToString())
+                new Entry().Text(State.Value.ToString())
                     .OnAfterTextChanged(_=>SetState(s => s.Value = int.Parse(_)))
                     .Keyboard(Keyboard.Numeric),
                 new Button("Back")
@@ -181,8 +181,7 @@ private void OnValueSetFromChilPage(int newValue)
 
 ## Handle notifications from pages when appearing or disappearing
 
-In MauiReactor components are deactivated when are no more referenced by any other parent components: when this happens MauiReactor calls the `OnWillUnmount` method to let the developer do extra finalization stuff.\
-Makes exceptions the case when the component is the root of the page. For performance reasons when the page disappears, MauiReactor doesn't traverse for the last time the visual tree so it doesn't call the `OnWillUnmount` on the root component.
+When a component is no longer part of the visual tree, MauiReactor calls its `OnWillUnmount` method, where you can release what the component uses. For the root component of a page, this happens after the page is popped from the navigation stack.
 
 Maybe you need to do some work when the page is disappearing; the following code shows how you handle the disappearing event from both the calling and the called page.
 
@@ -191,7 +190,7 @@ public class FirstPage : Component
 {
     protected override void OnWillUnmount()
     {
-        //this won't be called because is the root component of the page
+        //not called while the page stays in the navigation stack
         Debug.WriteLine("OnWillUnmount FirstPage");
     }
 
@@ -225,7 +224,7 @@ public class SecondPage : Component
 {
     protected override void OnWillUnmount()
     {
-        //this won't be called because is the root component of the page
+        //called after the page is popped
         Debug.WriteLine("OnWillUnmount SecondPage");
     }
 
@@ -262,5 +261,5 @@ public class App : Component
             new FirstPage()
         }.Set(MauiControls.NavigationPage.BarTextColorProperty, Colors.White);
     }
-}c
+}
 ```
