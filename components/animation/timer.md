@@ -52,3 +52,7 @@ class CounterPage : Component<CounterPageState>
         );
 }
 ```
+
+{% hint style="info" %}
+With MauiReactor 5, you can also start and stop a timer from an effect: see the [timer example](../hooks/effects.md#example-a-timer).
+{% endhint %}

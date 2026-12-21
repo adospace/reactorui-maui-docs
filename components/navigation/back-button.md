@@ -107,7 +107,7 @@ public class ChildPage : Component
 
     async void OnBack()
     {
-        await ContainerPage.DisplayAlert("Hey", "hey", "cancel");
+        await ContainerPage.DisplayAlertAsync("Hey", "hey", "cancel");
     }
 
     private async void GoBack()

@@ -12,7 +12,7 @@ The key events in the life of a component are:
 
 * **Mounted** (aka Created) is raised after the component is created and added to the logical tree.\
   It's the ideal place to initialize the state of the component, directly setting state properties or calling an external web service that will update the state. You can think of this event more or less like a class constructor.
-* **WillUnmount** (aka Removing) is raised when the component is about to be removed from the logical tree. It's the perfect place to unsubscribe from service events or deallocate unmanaged resources (for example, use this overload to unsubscribe from a web socket event in a chat app).
+* **WillUnmount** (aka Removing) is raised when the component is about to be removed from the logical tree. It's the place to release the resources that the component keeps in its state. To unsubscribe from events, see [Events and resources](#events-and-resources).
 * **PropsChanged** (aka Migrated) is raised when the component has been migrated to the next logical tree. It's the ideal place to verify whether it is required to update the state. Often this overload contains code similar to the code used for the Mounted event.
 
 {% hint style="warning" %}
@@ -81,7 +81,7 @@ partial class IncrementalCounter : Component
     }
 }
 
-class DecrementalCounter : Component
+partial class DecrementalCounter : Component
 {
     [Prop]
     int _currentValue;
@@ -139,3 +139,77 @@ Playing a bit with it, you should be able to see tracing lines like the followin
 [0:] [IncrementalCounter] OnPropsChanged(_currentValue=3)
 [0:] [IncrementalCounter] Render()
 ```
+
+## Events and resources
+
+When the parent of a component renders again, MauiReactor creates a **new instance** of the component and migrates the old one to it:
+
+* neither `OnMounted` nor `OnWillUnmount` is called;
+* `State` and `Props` move to the new instance, but **private fields don't**.
+
+So the instance that receives `OnWillUnmount` may not be the one that received `OnMounted`. An event handler added in `OnMounted` and removed in `OnWillUnmount` is never removed if the parent has rendered in between: it stays attached and keeps the old instance in memory.
+
+### Events
+
+Subscribe in `OnMountedOrPropsChanged`, and unsubscribe in both `OnMigrating` and `OnWillUnmount`. This way the handler is always attached to the current instance only:
+
+```csharp
+class OrientationLabel : Component
+{
+    protected override void OnMountedOrPropsChanged()
+    {
+        DeviceDisplay.MainDisplayInfoChanged += OnDisplayChanged;
+        base.OnMountedOrPropsChanged();
+    }
+
+    protected override void OnMigrating(VisualNode newNode)
+    {
+        DeviceDisplay.MainDisplayInfoChanged -= OnDisplayChanged;
+        base.OnMigrating(newNode);
+    }
+
+    protected override void OnWillUnmount()
+    {
+        DeviceDisplay.MainDisplayInfoChanged -= OnDisplayChanged;
+        base.OnWillUnmount();
+    }
+
+    private void OnDisplayChanged(object? sender, DisplayInfoChangedEventArgs args)
+        => Invalidate();
+
+    public override VisualNode Render()
+        => Label($"{DeviceDisplay.MainDisplayInfo.Orientation}");
+}
+```
+
+### Resources
+
+Keep disposable objects, such as a `CancellationTokenSource`, in the state instead of a private field. The state moves to the new instance, so `OnWillUnmount` can release what `OnMounted` created:
+
+```csharp
+class DownloadState
+{
+    public CancellationTokenSource? Cancellation { get; set; }
+}
+
+class DownloadView : Component<DownloadState>
+{
+    protected override void OnMounted()
+    {
+        State.Cancellation = new CancellationTokenSource();
+        base.OnMounted();
+    }
+
+    protected override void OnWillUnmount()
+    {
+        State.Cancellation?.Cancel();
+        base.OnWillUnmount();
+    }
+
+    public override VisualNode Render() => Label("Downloading...");
+}
+```
+
+{% hint style="info" %}
+With MauiReactor 5, [effects](hooks/effects.md) handle both cases: the subscription and its cleanup are written together, and they keep working when the component is migrated.
+{% endhint %}
