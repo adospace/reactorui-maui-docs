@@ -5,6 +5,7 @@
 * [What's new in Version 2](<README (1).md>)
 * [What's new in Version 3](whats-new-in-version-3.md)
 * [What's new in Version 4](whats-new-in-version-3-1.md)
+* [What's new in Version 5](whats-new-in-version-5.md)
 * [Getting Started Version 2](getting-started-1.md)
 
 ## Components
@@ -12,6 +13,11 @@
 * [State-less Components](components/state-less-components.md)
 * [Stateful Components](components/stateful-components/README.md)
   * [Inline Components](components/stateful-components/inline-components.md)
+* [Hooks](components/hooks/README.md)
+  * [State hooks](components/hooks/state.md)
+  * [Effects](components/hooks/effects.md)
+  * [Custom hooks](components/hooks/custom-hooks.md)
+  * [Rules of hooks](components/hooks/rules.md)
 * [Component life-cycle](components/component-life-cycle.md)
 * [Component Properties](components/component-properties.md)
 * [Component with children](components/component-with-children.md)
