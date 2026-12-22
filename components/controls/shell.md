@@ -213,7 +213,7 @@ public override VisualNode Render()
             .RenderContent(()=> new CommentsPage()),
 
         new MenuItem("Click me!")
-            .OnClicked(async ()=> await ContainerPage.DisplayAlert("MauiReactor", "Clicked!", "OK"))
+            .OnClicked(async ()=> await ContainerPage.DisplayAlertAsync("MauiReactor", "Clicked!", "OK"))
     };
 ```
 
@@ -227,7 +227,7 @@ public override VisualNode Render()
     {
         new MenuItem("Click me!")
             .IconImageSource("gear.png")
-            .OnClicked(async ()=> await ContainerPage.DisplayAlert("MauiReactor", "Clicked!", "OK"))
+            .OnClicked(async ()=> await ContainerPage.DisplayAlertAsync("MauiReactor", "Clicked!", "OK"))
     }
     .MenuItemTemplate(menuItem =>
         new Grid("65", "Auto, *")

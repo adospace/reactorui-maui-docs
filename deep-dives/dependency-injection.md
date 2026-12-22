@@ -31,11 +31,11 @@ public static MauiApp CreateMauiApp()
     builder
         .UseMauiReactorApp<MainPage>()
 #if DEBUG
-        .EnableMauiReactorHotReload()
+        .UseMauiReactorHotReload()
 #endif
-        );
-    
-    builder.Services.AddSingleton<CalcService>()
+        ;
+
+    builder.Services.AddSingleton<CalcService>();
 
     return builder.Build();
 }

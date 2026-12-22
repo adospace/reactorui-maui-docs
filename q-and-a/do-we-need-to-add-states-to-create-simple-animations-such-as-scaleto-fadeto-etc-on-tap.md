@@ -4,7 +4,7 @@ Even if RxAnimations or AnimationController class are the primary way to create 
 
 Take for example how we can create an animated button: we want the user to see a scale animation when clicking over a widget (Image, Button, etc).
 
-Apart from RxAnimation, we can easily just call the ScaleTo view extension method over the native control to achieve the same effect.
+Apart from RxAnimation, we can easily just call the ScaleToAsync view extension method over the native control to achieve the same effect.
 
 Following, we'll see possible implementations:
 
@@ -32,9 +32,9 @@ class AnimatedComponent: Component
         {
             if (_containerGrid != null && _action != null)
             {
-                await MauiControls.ViewExtensions.ScaleTo(_containerGrid, 0.7);
+                await MauiControls.ViewExtensions.ScaleToAsync(_containerGrid, 0.7);
                 await _action.Invoke();
-                await MauiControls.ViewExtensions.ScaleTo(_containerGrid, 1.0);
+                await MauiControls.ViewExtensions.ScaleToAsync(_containerGrid, 1.0);
             }
         });
     }
@@ -46,7 +46,7 @@ class AnimatedComponent: Component
 ```csharp
 static class AnimatedButtonExtensions
 {
-    public static T OnTappedWithAnimation<T>(this T view, Func<Task> action) where T : IView
+    public static T OnTappedWithAnimation<T>(this T view, Func<Task> action) where T : MauiReactor.IView
     {
         view.OnTapped(async (sender, args) =>
         {
@@ -55,9 +55,9 @@ static class AnimatedButtonExtensions
             {
                 return;
             }
-            await MauiControls.ViewExtensions.ScaleTo(visualElement, 0.7);
+            await MauiControls.ViewExtensions.ScaleToAsync(visualElement, 0.7);
             await action.Invoke();
-            await MauiControls.ViewExtensions.ScaleTo(visualElement, 1.0);
+            await MauiControls.ViewExtensions.ScaleToAsync(visualElement, 1.0);
         });
         return view; 
     }
@@ -85,7 +85,7 @@ class AnimatedComponent2: Component
             return null!;
         }
 
-        if (child is IView viewChild)
+        if (child is MauiReactor.IView viewChild)
         {
             viewChild.OnTapped(async (sender, args) =>
             {
@@ -97,9 +97,9 @@ class AnimatedComponent2: Component
 
                 if (_action != null)
                 {
-                    await MauiControls.ViewExtensions.ScaleTo(visualElement, 0.7);
+                    await MauiControls.ViewExtensions.ScaleToAsync(visualElement, 0.7);
                     await _action.Invoke();
-                    await MauiControls.ViewExtensions.ScaleTo(visualElement, 1.0);
+                    await MauiControls.ViewExtensions.ScaleToAsync(visualElement, 1.0);
                 }
             });
         }
@@ -143,7 +143,7 @@ class AnimatedButtonPage: Component
     {
         if (ContainerPage != null)
         {
-            await ContainerPage.DisplayAlert("MauiReactor", "Tapped!", "OK");
+            await ContainerPage.DisplayAlertAsync("MauiReactor", "Tapped!", "OK");
         }
     }
 }

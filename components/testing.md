@@ -21,8 +21,8 @@ Open your project definition; it should be something like the following:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0-android;net8.0-ios;net8.0-maccatalyst</TargetFrameworks>
-    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net7.0-windows10.0.19041.0</TargetFrameworks>
+    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>KeeMind</RootNamespace>
     <UseMaui>true</UseMaui>
@@ -34,13 +34,13 @@ Open your project definition; it should be something like the following:
 
 ```
 
-Add the target framework `net8.0` (or the current one the app is targeting) and put a condition on the `OutputType` header so that the MSBuild task doesn't produce an exe under the plain `net8.0` framework.
+Add the target framework `net10.0` (or `net11.0` for MauiReactor 5) and put a condition on the `OutputType` header so that the MSBuild task doesn't produce an exe under the plain `net10.0` framework.
 
 <pre class="language-xml" data-line-numbers><code class="lang-xml">&#x3C;Project Sdk="Microsoft.NET.Sdk">
   &#x3C;PropertyGroup>
-<strong>    &#x3C;TargetFrameworks>net8.0-android;net8.0-ios;net8.0-maccatalyst;net8.0&#x3C;/TargetFrameworks>
-</strong>    &#x3C;TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net7.0-windows10.0.19041.0&#x3C;/TargetFrameworks>
-<strong>    &#x3C;OutputType Condition="'$(TargetFramework)' != 'net8.0'">Exe&#x3C;/OutputType>
+<strong>    &#x3C;TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0&#x3C;/TargetFrameworks>
+</strong>    &#x3C;TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0&#x3C;/TargetFrameworks>
+<strong>    &#x3C;OutputType Condition="'$(TargetFramework)' != 'net10.0'">Exe&#x3C;/OutputType>
 </strong>    &#x3C;RootNamespace>KeeMind&#x3C;/RootNamespace>
     &#x3C;UseMaui>true&#x3C;/UseMaui>
     &#x3C;SingleProject>true&#x3C;/SingleProject>
@@ -57,7 +57,7 @@ Now let's create a test project, and choose the framework you like most (MSTest,
 As a final step, you have to reference the MAUI controls library in the test project adding the `<UseMaui>` header in the project definition:
 
 <pre class="language-xml"><code class="lang-xml">  &#x3C;PropertyGroup>
-    &#x3C;TargetFramework>net8.0&#x3C;/TargetFramework>
+    &#x3C;TargetFramework>net10.0&#x3C;/TargetFramework>
     &#x3C;ImplicitUsings>enable&#x3C;/ImplicitUsings>
     &#x3C;Nullable>enable&#x3C;/Nullable>
 <strong>    &#x3C;UseMaui>true&#x3C;/UseMaui>
@@ -66,8 +66,7 @@ As a final step, you have to reference the MAUI controls library in the test pro
   &#x3C;/PropertyGroup>
 
   &#x3C;ItemGroup>
-    &#x3C;PackageReference Include="Microsoft.Maui.Controls" Version="8.0.*" />
-    &#x3C;PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.*" />
+    &#x3C;PackageReference Include="Microsoft.Maui.Controls" Version="10.0.*" />
   &#x3C;/ItemGroup>
   
 </code></pre>
@@ -136,6 +135,41 @@ mainPageNode.Find<MauiControls.Label>("Counter_Label")
 
 TemplateHost has many find overloads that let you traverse the tree of controls to find the one you need to test.
 
+## Test components that use hooks
+
+Components that use [hooks](hooks/README.md) (MauiReactor 5) are tested in the same way. In a test there is no UI thread to wait for, so the tree is updated, and the effects have run, when `TemplateHost.Create` or `SendClicked` returns:
+
+```csharp
+class HooksCounterPage : HookComponent
+{
+    public override VisualNode Render()
+    {
+        var (counter, setCounter) = UseState(0);
+        var clicks = UseRef(0);
+
+        UseEffect(() => { clicks.Current = counter; }, counter);
+
+        return ContentPage(
+            Button($"Counter: {counter}", () => setCounter(counter + 1))
+                .AutomationId("Counter_Button")
+        );
+    }
+}
+```
+
+```csharp
+var page = TemplateHost.Create(new HooksCounterPage());
+var button = page.Find<MauiControls.Button>("Counter_Button");
+
+button.SendClicked();
+
+button.Text.ShouldBe("Counter: 1");
+```
+
+{% hint style="info" %}
+Exceptions raised while rendering, or by an effect, don't reach the test: `TemplateHost` reports them to the unhandled exception callback. If a test finds an unexpected tree, check the debug output.
+{% endhint %}
+
 ## Components that inject services
 
 In case your components need services from DI you have to inject them before creating the TemplateHost through the ServiceContext as shown below:
@@ -188,6 +222,6 @@ mainPageNode.Find<MauiControls.Label>("MainPage_Label")
 ```
 
 {% hint style="warning" %}
-As for the `ServiceConteiner`also the `NavigationContainer` the object must be disposed of when the test ends; again it's a good idea to wrap it with the `using` keyword
+As for the `ServiceContext`, also the `NavigationContainer` the object must be disposed of when the test ends; again it's a good idea to wrap it with the `using` keyword
 {% endhint %}
 
